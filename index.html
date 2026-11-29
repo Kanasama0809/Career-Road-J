@@ -8,8 +8,8 @@
 <meta property="og:title" content="CAREER ROAD J｜Jリーグ選手 遍歴クイズ">
 <meta property="og:description" content="所属クラブの遍歴から選手を当てろ。10問チャレンジ。">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://kanasama0809.github.io/Carrier-Road-J/">
-<meta property="og:image" content="https://kanasama0809.github.io/Carrier-Road-J/og.png">
+<meta property="og:url" content="https://kanasama0809.github.io/Career-Road-J/">
+<meta property="og:image" content="https://kanasama0809.github.io/Career-Road-J/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -277,7 +277,7 @@ function end(){
   show("s-end");
 }
 $("go").onclick=start;$("e-again").onclick=start;$("e-back").onclick=()=>show("s-start");
-const SITE="https://kanasama0809.github.io/Carrier-Road-J/";
+const SITE="https://kanasama0809.github.io/Career-Road-J/";
 function resultText(){const set=$("e-set").textContent.trim();return`CAREER ROAD J 10問チャレンジ ${G.sc}/${G.qs.length}${set?`（${set}）`:""}\n${G.log.map(l=>l.ok?"🟢":"🔴").join("")}\n#CAREERROADJ`}
 function flash(id,msg,back){$(id).textContent=msg;setTimeout(()=>$(id).textContent=back,1800)}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
