@@ -293,7 +293,7 @@ async function makeImage(){
   x.fillStyle=ink;x.fillRect(0,0,W,H);
   x.fillStyle=red;x.fillRect(0,0,W,10);
   // 左：ロゴとスコア
-  x.textBaseline="alphabetic";x.fillStyle="#fff";x.font=`56px ${D}`;x.fillText("CAREER ROAD ",56,110);
+  x.textBaseline="alphabetic";x.fillStyle="#fff";let tf=56;x.font=`${tf}px ${D}`;while(x.measureText("CAREER ROAD J").width>470&&tf>30){tf--;x.font=`${tf}px ${D}`}x.fillText("CAREER ROAD ",56,110);
   const lw=x.measureText("CAREER ROAD ").width;x.fillStyle=red;x.fillText("J",56+lw,110);
   x.fillStyle="#9fb0c4";x.font=`700 26px ${F}`;x.fillText("10問チャレンジ",58,160);
   x.font=`700 22px ${F}`;x.fillText($("e-set").textContent.trim(),58,196);
@@ -302,7 +302,7 @@ async function makeImage(){
   x.fillStyle="#fff";x.font=`900 30px ${F}`;x.fillText($("e-msg").textContent,58,480);
   x.fillStyle="#9fb0c4";x.font=`700 22px ${F}`;x.fillText("#CAREERROADJ",58,600);x.fillText(SITE.replace("https://",""),58,634);
   // 右：路線図（10駅）
-  const cols=[[560,0],[880,5]],top=78,gap=110;
+  const cols=[[610,0],[910,5]],top=78,gap=110;
   for(const[cx,st]of cols){
     x.strokeStyle="#2b3d55";x.lineWidth=10;x.lineCap="round";x.beginPath();x.moveTo(cx,top);x.lineTo(cx,top+gap*4);x.stroke();
     for(let k=0;k<5;k++){const l=G.log[st+k];if(!l)continue;const y=top+gap*k;
@@ -310,7 +310,7 @@ async function makeImage(){
       x.strokeStyle="#fff";x.lineWidth=4;x.beginPath();
       if(l.ok){x.arc(cx,y,8,0,7)}else{x.moveTo(cx-7,y-7);x.lineTo(cx+7,y+7);x.moveTo(cx+7,y-7);x.lineTo(cx-7,y+7)}x.stroke();
       x.fillStyle="#9fb0c4";x.font=`700 18px ${F}`;x.fillText(`Q${st+k+1}`,cx+36,y-10);
-      x.fillStyle="#fff";let fs=28;x.font=`900 ${fs}px ${F}`;const nm=l.p.name;while(x.measureText(nm).width>250&&fs>16){fs--;x.font=`900 ${fs}px ${F}`}
+      x.fillStyle="#fff";let fs=28;x.font=`900 ${fs}px ${F}`;const nm=l.p.name;while(x.measureText(nm).width>228&&fs>14){fs--;x.font=`900 ${fs}px ${F}`}
       x.fillText(nm,cx+36,y+22);}
   }
   return cv;
